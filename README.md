@@ -6,7 +6,8 @@
 ![Firmware: C++](https://img.shields.io/badge/Firmware-C%2B%2B-00599C)
 ![IDE: Arduino](https://img.shields.io/badge/IDE-Arduino-00979D)
 
-<img width="1086" height="1448" alt="cover" src="https://github.com/user-attachments/assets/c31521f4-99ce-49f6-8651-55cc32159e78" />
+<img width="1536" height="2048" alt="2594849e-50de-4afc-a75a-0e7b50141504" src="https://github.com/user-attachments/assets/c6edf235-86c1-44bf-88a7-7ac5c8aab920" />
+
 
 ## Overview
 
