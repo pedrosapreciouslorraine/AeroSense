@@ -9,15 +9,6 @@
 <img width="1086" height="1448" alt="cover" src="https://github.com/user-attachments/assets/c31521f4-99ce-49f6-8651-55cc32159e78" />
 
 ## Overview
-Most people cannot easily recognize when indoor air becomes stale or when ventilation is needed. AeroSense addresses this by providing real-time indoor air quality monitoring through a TRIOE ESP32-S3 microcontroller and MQ135 gas sensor, housed in a custom 3D-printed Pikachu-themed enclosure.
-
-Its round LCD displays the time, date, estimated CO₂-equivalent concentration (ppm), air quality rating (excellent, good, fair, mediocre, or bad), status messages, and Pokémon-themed graphics. One of its unique features is its interactive Pokémon reactions, which change according to the detected air quality level.
-
-AeroSense also features a built-in WiFi web dashboard accessible through a browser. It provides real-time readings, air quality status, descriptive messages, potential health effects, estimated exposure duration, historical readings through a chart, and an educational "All About Carbon Dioxide" section with interesting facts and reference links.
-
-Designed for bedrooms, classrooms, and study areas, AeroSense promotes awareness of indoor air quality and encourages better ventilation practices through interactive visuals and accessible monitoring.
-
-## Overview
 
 AeroSense is a Pokémon-themed smart indoor air quality monitor powered by a TRIOE ESP32-S3 board and an MQ135 gas sensor. It displays estimated CO₂-equivalent levels, air quality ratings, and animated Pokémon reactions on a round LCD. Its live Wi-Fi dashboard shows the current air quality status, potential health effects, exposure duration, and historical readings in a chart.
 
@@ -33,7 +24,7 @@ The device is housed in a 3D-printed Pikachu-themed enclosure and is intended fo
 - **Arcade-Style Display:** A 20-block gauge, a large 3D ppm number, a rising or falling trend arrow, the time, and the date.
 - **Exposure Tracking:** The device measures how long the air has stayed in the current rating and describes the likely effects so far.
 - **Live Dashboard:** Readings, health effects, exposure time, and history are sent to the TRIOE Hub over Wi-Fi.
-- **Accurate Time:** Time is taken from the internet (NTP) and kept by a DS3231 real-time clock when Wi-Fi is unavailable.
+- **Automatic Time:** The time and date are taken from the internet (NTP) once Wi-Fi connects.
 
 ---
 
@@ -46,7 +37,6 @@ The device is housed in a 3D-printed Pikachu-themed enclosure and is intended fo
 | TRIOE Board (ESP32-S3) | 1 | Main controller with Wi-Fi |
 | MQ135 gas sensor module | 1 | Analog output |
 | GC9A01A 1.28" round TFT display (240×240) | 1 | SPI |
-| DS3231 real-time clock module | 1 | Optional; keeps the time without Wi-Fi |
 | Jumper wires | 10 | |
 | Male pin headers | 30 | |
 | USB Type-C cable | 1 | Power and programming |
@@ -55,7 +45,7 @@ The device is housed in a 3D-printed Pikachu-themed enclosure and is intended fo
 
 ### Step 2: Solder the Male Pin Headers onto the TRIOE Board
 
-Solder the headers so that the sensor, display, and clock can be connected with jumper wires.
+Solder the headers so that the sensor and display can be connected with jumper wires.
 
 ### Step 3: Connect the MQ135 Sensor to the TRIOE Board
 
@@ -76,8 +66,6 @@ Solder the headers so that the sensor, display, and clock can be connected with 
 | DC | D6 (GPIO 6) |
 | CS | D7 (GPIO 7) |
 | RST | D8 (GPIO 8) |
-
-If a DS3231 clock is used, connect VCC to 3.3V, GND to GND, SDA to D9 (GPIO 9), and SCL to D10 (GPIO 10).
 
 ### Step 5: Connect the TRIOE Board to the Computer
 
@@ -137,13 +125,7 @@ The device sends the following fields to the TRIOE Hub:
 | `Time_of_Exposure` | Time spent in the current rating (HH:MM:SS) |
 
 ---
----
 
 ## Credits
 
 Designed and built by **Precious Lorraine G. Pedrosa**.
-
-## License
-
-Released under the [MIT License](LICENSE).
-
